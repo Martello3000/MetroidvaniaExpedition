@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b0fjm5p4v1ia2"]
+
+[ext_resource type="Script" uid="uid://b7xkicwcldlhr" path="res://scenes/enemy/enemyscripts/zumbi_1.gd" id="1_h2ue8"]
+[ext_resource type="Texture2D" uid="uid://wllhtume84qp" path="res://sprites/enemySprites/Enemy1_Sketch1.png" id="1_jk8gr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2ue8"]
+size = Vector2(56, 108)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ru1x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jk8gr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytu16"]
+size = Vector2(80, 176)
+
+[node name="Zumbi1" type="CharacterBody2D" unique_id=1914807703 node_paths=PackedStringArray("WallRC", "FloorRC", "flip")]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_h2ue8")
+WallRC = NodePath("Node2D/RayCastWall")
+FloorRC = NodePath("Node2D/RayCastFloor")
+flip = NodePath("Node2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=396103180]
+position = Vector2(0, 44)
+shape = SubResource("RectangleShape2D_h2ue8")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1578250889]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=1169116351]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_ru1x0")
+flip_h = true
+
+[node name="Hitbox" type="Area2D" parent="Node2D" unique_id=685345535 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Hitbox" unique_id=1766536010]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_ytu16")
+debug_color = Color(1, 1, 0, 0.41960785)
+
+[node name="RayCastWall" type="RayCast2D" parent="Node2D" unique_id=1853021389]
+position = Vector2(13, 0)
+target_position = Vector2(38, 0)
+collision_mask = 4
+
+[node name="RayCastFloor" type="RayCast2D" parent="Node2D" unique_id=942313971]
+position = Vector2(35, 59)
+collision_mask = 4
+
+[connection signal="area_entered" from="Node2D/Hitbox" to="." method="_on_hitbox_area_entered"]

@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://lmqb5coktku4"]
+
+[ext_resource type="Texture2D" uid="uid://cvpajs563wjqw" path="res://sprites/miscPlaceholders/pngMauRecortado.png" id="1_key51"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_key51"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_key51")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hkvnb"]
+size = Vector2(356, 219)
+
+[node name="Checkpoint" type="Area2D" groups=["checkpoint"]]
+scale = Vector2(0.7, 0.7)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_key51")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12, -25.5)
+shape = SubResource("RectangleShape2D_hkvnb")

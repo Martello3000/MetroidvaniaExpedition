@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dlnaefuwbxpg"]
+
+[ext_resource type="Texture2D" uid="uid://cunwsiga8re3i" path="res://sprites/enemySprites/Eye_of_angel.png" id="1_jyp2v"]
+[ext_resource type="Script" uid="uid://1h2sxfvq1ob6" path="res://scenes/enemy/enemyscripts/fly_1.gd" id="1_xghrr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xghrr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jyp2v")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xghrr"]
+radius = 31.06445
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y55jk"]
+radius = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bgc2b"]
+radius = 700.0
+
+[node name="Fly1" type="CharacterBody2D" unique_id=1277779070 node_paths=PackedStringArray("navAgent", "positionResetTimer", "LOS")]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_xghrr")
+navAgent = NodePath("NavigationAgent2D")
+positionResetTimer = NodePath("TargetPositionReset")
+LOS = NodePath("PlayerDetector")
+health = 30
+
+[node name="Node2D" type="Node2D" parent="." unique_id=594695969]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=2077040675]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_xghrr")
+
+[node name="Hitbox" type="Area2D" parent="Node2D" unique_id=1588883405 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Hitbox" unique_id=871081775]
+shape = SubResource("CircleShape2D_xghrr")
+debug_color = Color(1, 1, 0, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1811126222]
+shape = SubResource("CircleShape2D_y55jk")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=737707578]
+path_desired_distance = 10.0
+path_postprocessing = 1
+debug_enabled = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2067502599]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1238959990]
+shape = SubResource("CircleShape2D_bgc2b")
+debug_color = Color(3.080368e-06, 0.6441625, 0.2922849, 0.41960785)
+
+[node name="TargetPositionReset" type="Timer" parent="." unique_id=1827578308]
+wait_time = 0.1
+
+[node name="PlayerDetector" type="RayCast2D" parent="." unique_id=2077292974]
+collision_mask = 6
+
+[connection signal="area_entered" from="Node2D/Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="timeout" from="TargetPositionReset" to="." method="_on_target_position_reset_timeout"]

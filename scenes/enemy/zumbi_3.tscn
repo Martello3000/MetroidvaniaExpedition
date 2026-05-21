@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://i7jjy3mcu5ge"]
+
+[ext_resource type="Script" uid="uid://ce4w3t1iml5qr" path="res://scenes/enemy/enemyscripts/zumbi_3.gd" id="1_plo3b"]
+[ext_resource type="Texture2D" uid="uid://wllhtume84qp" path="res://sprites/enemySprites/Enemy1_Sketch1.png" id="2_plo3b"]
+[ext_resource type="Texture2D" uid="uid://ckep1ervik4aw" path="res://sprites/CHR sprites/protag/placeholders/frame_attack0002.png" id="3_rcfrx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2ue8"]
+size = Vector2(56, 108)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ru1x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_plo3b")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytu16"]
+size = Vector2(80, 176)
+
+[sub_resource type="Animation" id="Animation_plo3b"]
+resource_name = "projectile"
+length = 2.0
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attack:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Attack:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Attack:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(55, 34), Vector2(768, 34)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Attack:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 1.8000001, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.07450981, 0.07450981, 0.07450981, 0), Color(0.07450981, 0.07450981, 0.07450981, 1), Color(0.07450981, 0.07450981, 0.07450981, 1), Color(0.07450981, 0.07450981, 0.07450981, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Attack/AttackHitbox/CollisionShape2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 1.8000001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_rcfrx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attack:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Attack:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Attack:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(55, 34)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Attack:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.07450981, 0.07450981, 0.07450981, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Attack/AttackHitbox/CollisionShape2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ynvu8"]
+_data = {
+&"RESET": SubResource("Animation_rcfrx"),
+&"projectile": SubResource("Animation_plo3b")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ynvu8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rcfrx")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ve657"]
+size = Vector2(295.09897, 479.69077)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ht3x"]
+size = Vector2(1026, 208)
+
+[node name="Zumbi3" type="CharacterBody2D" node_paths=PackedStringArray("AnimPlayer", "WallRC", "FloorRC", "flip")]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_plo3b")
+AnimPlayer = NodePath("Node2D/AnimationPlayer")
+WallRC = NodePath("Node2D/RayCastWall")
+FloorRC = NodePath("Node2D/RayCastFloor")
+flip = NodePath("Node2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 44)
+shape = SubResource("RectangleShape2D_h2ue8")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D"]
+self_modulate = Color(0.19076231, 0.19076234, 0.19076231, 1)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_ru1x0")
+flip_h = true
+
+[node name="Hitbox" type="Area2D" parent="Node2D" groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Hitbox"]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_ytu16")
+debug_color = Color(1, 1, 0, 0.41960785)
+
+[node name="RayCastWall" type="RayCast2D" parent="Node2D"]
+position = Vector2(13, 0)
+target_position = Vector2(38, 0)
+collision_mask = 4
+
+[node name="RayCastFloor" type="RayCast2D" parent="Node2D"]
+position = Vector2(35, 59)
+collision_mask = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_ynvu8")
+}
+
+[node name="Attack" type="AnimatedSprite2D" parent="Node2D"]
+modulate = Color(0.07450981, 0.07450981, 0.07450981, 0)
+position = Vector2(55, 34)
+scale = Vector2(0.37953368, 0.2751773)
+sprite_frames = SubResource("SpriteFrames_ynvu8")
+
+[node name="AttackHitbox" type="Area2D" parent="Node2D/Attack" groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Attack/AttackHitbox"]
+position = Vector2(113.29692, -65.4124)
+shape = SubResource("RectangleShape2D_ve657")
+disabled = true
+
+[node name="DetectionArea" type="Area2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/DetectionArea"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_0ht3x")
+debug_color = Color(0.070263796, 0.6993553, 0, 0.41960785)
+
+[connection signal="area_entered" from="Node2D/Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_entered" from="Node2D/DetectionArea" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="Node2D/DetectionArea" to="." method="_on_detection_area_area_exited"]

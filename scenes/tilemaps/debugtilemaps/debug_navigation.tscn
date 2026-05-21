@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dx4257k1e3wbi"]
+
+[ext_resource type="TileSet" uid="uid://li7fjmklgi15" path="res://scenes/tilemaps/debugtilemaps/debug_tile_maps.tres" id="1_m83q7"]
+
+[node name="debug_navigation" type="TileMapLayer" unique_id=688339456]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(5, 5)
+tile_set = ExtResource("1_m83q7")

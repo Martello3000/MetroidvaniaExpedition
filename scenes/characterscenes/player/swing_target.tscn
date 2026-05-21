@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://gkd0qq0mm0by"]
+
+[ext_resource type="Texture2D" uid="uid://b1ggyevjh6hob" path="res://sprites/CHR sprites/protag/grapplinghook/Alvo.png" id="1_a04od"]
+[ext_resource type="Script" uid="uid://b750lx4yxgekq" path="res://scripts/PlayerRelatedScripts/swing_target.gd" id="1_ryjdo"]
+[ext_resource type="Texture2D" uid="uid://jwqqylebocec" path="res://sprites/miscPlaceholders/targetPlaceholder.png" id="3_7umo1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r2fdj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a04od")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7umo1")
+}],
+"loop": true,
+"name": &"locked_on",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ayql"]
+radius = 193.09325
+
+[node name="SwingTarget" type="Node2D"]
+scale = Vector2(0.15, 0.15)
+script = ExtResource("1_ryjdo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_r2fdj")
+autoplay = "default"
+
+[node name="SwingTargetArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwingTargetArea"]
+shape = SubResource("CircleShape2D_0ayql")

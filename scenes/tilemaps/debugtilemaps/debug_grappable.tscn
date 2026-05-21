@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cise0h32oyq4m"]
+
+[ext_resource type="TileSet" uid="uid://li7fjmklgi15" path="res://scenes/tilemaps/debugtilemaps/debug_tile_maps.tres" id="1_yt2go"]
+
+[node name="debugGrappable" type="TileMapLayer" groups=["SurfaceGrappable"]]
+texture_filter = 1
+scale = Vector2(5, 5)
+tile_set = ExtResource("1_yt2go")

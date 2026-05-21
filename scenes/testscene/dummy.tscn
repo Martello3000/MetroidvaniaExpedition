@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://c74fex31xhaq0"]
+
+[ext_resource type="Texture2D" uid="uid://cpvhuqxpq1kkr" path="res://icon.svg" id="1_7ckw2"]
+[ext_resource type="Script" uid="uid://eoe43lrx14al" path="res://scenes/testscene/dummy.gd" id="1_17x2a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ckw2"]
+size = Vector2(76, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17x2a"]
+size = Vector2(127, 125)
+
+[node name="Dummy" type="CharacterBody2D"]
+collision_mask = 5
+script = ExtResource("1_17x2a")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.49712867, 0.49712867, 0.49712867, 1)
+texture = ExtResource("1_7ckw2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 27.5)
+shape = SubResource("RectangleShape2D_7ckw2")
+
+[node name="DummyHitbox" type="Area2D" parent="." groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyHitbox"]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_17x2a")
+debug_color = Color(1, 1, 0, 0.41960785)
+
+[connection signal="area_entered" from="DummyHitbox" to="." method="_on_dummy_hitbox_area_entered"]

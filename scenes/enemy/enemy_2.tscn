@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b13g25g5324lq"]
+
+[ext_resource type="Script" uid="uid://c6l4oxl0axcm" path="res://scenes/enemy/enemyscripts/enemy_2.gd" id="1_cluvb"]
+[ext_resource type="Texture2D" uid="uid://cunwsiga8re3i" path="res://sprites/enemySprites/Eye_of_angel.png" id="1_yrfon"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cluvb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yrfon")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yrfon"]
+radius = 99.99999
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cluvb"]
+radius = 29.427877
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_802jy"]
+radius = 686.04663
+
+[node name="Enemy_2" type="CharacterBody2D" unique_id=63849624]
+collision_mask = 5
+script = ExtResource("1_cluvb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=150152006]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_cluvb")
+offset = Vector2(-39.93, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1617195607]
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CircleShape2D_yrfon")
+
+[node name="Enemy2Hurtbox" type="Area2D" parent="." unique_id=627793841 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2Hurtbox" unique_id=1533164239]
+shape = SubResource("CircleShape2D_cluvb")
+debug_color = Color(1, 1, 0, 0.41960785)
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1374169040]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=101296259]
+shape = SubResource("CircleShape2D_802jy")
+
+[connection signal="area_entered" from="Enemy2Hurtbox" to="." method="_on_enemy_2_hurtbox_area_entered"]
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="DetectionArea" to="." method="_on_detection_area_area_exited"]

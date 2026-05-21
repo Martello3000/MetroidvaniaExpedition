@@ -1,0 +1,630 @@
+[gd_scene format=3 uid="uid://dt7mhv1ada4qx"]
+
+[ext_resource type="Script" uid="uid://bs70jc6m722hh" path="res://scenes/characterscenes/player/playerscript/player.gd" id="1_k1hhb"]
+[ext_resource type="Script" uid="uid://bkusu3l4mmdvx" path="res://scripts/Movement State Machine/movement_sm.gd" id="2_52sqp"]
+[ext_resource type="Script" uid="uid://dltywq4p4kh4h" path="res://scripts/Movement State Machine/idle.gd" id="2_g3hbc"]
+[ext_resource type="Texture2D" uid="uid://88ayhm03fl45" path="res://sprites/CHR sprites/protag/placeholders/DuneGirl_Attack.png" id="2_oln34"]
+[ext_resource type="Texture2D" uid="uid://c831w38h260rj" path="res://sprites/CHR sprites/protag/placeholders/DuneGirl_Idle_frame_strongline.png" id="3_x4eo8"]
+[ext_resource type="Texture2D" uid="uid://lqoo7yv5kcwu" path="res://sprites/CHR sprites/protag/placeholders/DuneGirl_walk.png" id="4_taq57"]
+[ext_resource type="Script" uid="uid://b8bvyn8nj0xms" path="res://scripts/Movement State Machine/walk.gd" id="5_qhx6c"]
+[ext_resource type="Script" uid="uid://do6d6j1oboftv" path="res://scripts/Movement State Machine/fall.gd" id="6_plgpg"]
+[ext_resource type="Texture2D" uid="uid://2drpxkmdt5uv" path="res://sprites/CHR sprites/protag/placeholders/frame_attack0001.png" id="7_ajn5t"]
+[ext_resource type="Script" uid="uid://k33l0uknqvgk" path="res://scripts/Movement State Machine/jump.gd" id="7_c5708"]
+[ext_resource type="Texture2D" uid="uid://bdhf15t7np0f3" path="res://sprites/CHR sprites/protag/placeholders/Attack.png" id="8_67vh4"]
+[ext_resource type="Script" uid="uid://c83ah3ym8ps3r" path="res://scripts/Free Movement State Machine/free_movement_sm.gd" id="8_gvcgs"]
+[ext_resource type="Texture2D" uid="uid://df33bn5bplqqk" path="res://sprites/CHR sprites/protag/placeholders/frame_attack0003.png" id="9_3q0wx"]
+[ext_resource type="Script" uid="uid://vp51saxnjkmc" path="res://scripts/Movement State Machine/directional_shooting.gd" id="9_8cd61"]
+[ext_resource type="Texture2D" uid="uid://17lr3wooq14i" path="res://sprites/CHR sprites/protag/grapplinghook/Gancho.png" id="10_01a5w"]
+[ext_resource type="Script" uid="uid://be0y38uwm81lg" path="res://scripts/Free Movement State Machine/null.gd" id="10_8cd61"]
+[ext_resource type="Script" uid="uid://c2t3kw8e1b43g" path="res://scripts/Movement State Machine/directional_pulling.gd" id="10_n3785"]
+[ext_resource type="Texture2D" uid="uid://c40tlqawcf4p7" path="res://sprites/CHR sprites/protag/grapplinghook/Corda.png" id="11_bnqvg"]
+[ext_resource type="Script" uid="uid://ddc7e5ybw08xy" path="res://scripts/Free Movement State Machine/directional_preview.gd" id="11_n3785"]
+[ext_resource type="Script" uid="uid://cvuiidv4qdf73" path="res://scripts/Movement State Machine/directional_grappled.gd" id="11_yjolu"]
+[ext_resource type="Script" uid="uid://dna7qjlr2bvp3" path="res://scripts/Movement State Machine/swinging.gd" id="20_x4eo8"]
+[ext_resource type="Script" uid="uid://dhhn7phnxm0u1" path="res://scripts/Free Movement State Machine/foward_attack.gd" id="21_kxv3h"]
+[ext_resource type="Script" uid="uid://6wccolyokg3r" path="res://scripts/Movement State Machine/knockback.gd" id="21_ladsp"]
+[ext_resource type="Script" uid="uid://cj5yl4g1v21cq" path="res://scripts/Movement State Machine/bounce_jump.gd" id="22_7dakn"]
+[ext_resource type="Script" uid="uid://hjorvrlcsmqy" path="res://scripts/Free Movement State Machine/up_attack.gd" id="23_i70kd"]
+[ext_resource type="Script" uid="uid://bpf778g7baj12" path="res://scripts/Free Movement State Machine/down_attack.gd" id="24_01a5w"]
+[ext_resource type="Script" uid="uid://mfwr0sdgivjp" path="res://scripts/Movement State Machine/death.gd" id="25_pt6e1"]
+[ext_resource type="Script" uid="uid://21si1fgcrjbf" path="res://scripts/Free Movement State Machine/swing_preview.gd" id="26_by1r4"]
+[ext_resource type="PackedScene" uid="uid://bprf4sajtf2qg" path="res://scenes/hud/hud.tscn" id="30_2lou5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogq82"]
+size = Vector2(125, 125)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_by1r4"]
+radius = 100.75031
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pf4po"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_oln34")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_x4eo8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_taq57")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_i70kd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightAttack:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightAttack/RightAttackArea2DD/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UpAttack:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0009999999),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UpAttack/UpAttackArea2D/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DownAttack:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DownAttack/DownAttackArea2D/CollisionShape2D:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bnqvg"]
+resource_name = "down"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DownAttack:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"downAttack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DownAttack:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DownAttack/DownAttackArea2D/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_u70xj"]
+resource_name = "foward"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightAttack:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fowardAttack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightAttack:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightAttack/RightAttackArea2DD/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_01a5w"]
+resource_name = "up"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UpAttack:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"upAttack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UpAttack:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UpAttack/UpAttackArea2D/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_01a5w"]
+_data = {
+&"RESET": SubResource("Animation_i70kd"),
+&"down": SubResource("Animation_bnqvg"),
+&"foward": SubResource("Animation_u70xj"),
+&"up": SubResource("Animation_01a5w")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_01a5w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ajn5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_67vh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3q0wx")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"fowardAttack",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnqvg"]
+size = Vector2(433.51895, 667.8948)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bnqvg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ajn5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_67vh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3q0wx")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"upAttack",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_by1r4"]
+size = Vector2(527.65356, 686.3986)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i70kd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ajn5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_67vh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3q0wx")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"downAttack",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01a5w"]
+size = Vector2(509.05908, 702.8354)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nt74o"]
+radius = 7.0
+height = 22.5
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8cd61"]
+radius = 7.0
+height = 21.0
+
+[node name="Player" type="CharacterBody2D" unique_id=379595591 node_paths=PackedStringArray("HurtboxCollision", "flippableObjects", "MovementSM", "camera", "SwingPreview", "hook") groups=["player"]]
+scale = Vector2(4, 4)
+collision_layer = 3
+collision_mask = 5
+script = ExtResource("1_k1hhb")
+HurtboxCollision = NodePath("Area2DHurtbox/Hurtbox")
+flippableObjects = NodePath("FlippableThings")
+MovementSM = NodePath("MovementSM")
+camera = NodePath("Camera2D")
+SwingPreview = NodePath("FreeMovementSM/SwingPreview")
+hook = NodePath("GrapplingHook/Hook")
+
+[node name="GrapplingHook" type="Node2D" parent="." unique_id=391862507]
+
+[node name="Hook" type="Sprite2D" parent="GrapplingHook" unique_id=59882197]
+visible = false
+texture_filter = 1
+position = Vector2(-0.12500039, 0)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("10_01a5w")
+
+[node name="Area2D" type="Area2D" parent="GrapplingHook/Hook" unique_id=752027584]
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrapplingHook/Hook/Area2D" unique_id=345675041]
+position = Vector2(18.750021, 0)
+shape = SubResource("RectangleShape2D_ogq82")
+disabled = true
+
+[node name="Rope" type="Line2D" parent="GrapplingHook" unique_id=665688890]
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 0, 0)
+width = 0.8
+texture = ExtResource("11_bnqvg")
+texture_mode = 1
+
+[node name="RopePreview" type="Line2D" parent="GrapplingHook" unique_id=1370100871]
+visible = false
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 100, 0)
+width = 0.8
+default_color = Color(1, 1, 1, 0.38039216)
+texture = ExtResource("11_bnqvg")
+texture_mode = 1
+
+[node name="SwingArea" type="Area2D" parent="GrapplingHook" unique_id=133762954]
+visible = false
+
+[node name="SwingCollision" type="CollisionShape2D" parent="GrapplingHook/SwingArea" unique_id=894545425]
+shape = SubResource("CircleShape2D_by1r4")
+debug_color = Color(1, 0, 0, 0.0627451)
+
+[node name="Polygon2D" type="Polygon2D" parent="GrapplingHook/SwingArea" unique_id=1764342627]
+modulate = Color(0, 1, 1, 0.18039216)
+polygon = PackedVector2Array(100, -1, 97, -26.75, 86.5, -51.75, 71.25, -71.5, 51, -86.75, 25.5, -97.75, -0.25, -100.75, -25.25, -97.5, -49.25, -87.5, -70.75, -72.5, -87, -51.75, -97.75, -26.75, -101, -0.25, -96.75, 25.5, -86.5, 51.25, -70.75, 71.25, -50.25, 87.5, -26.75, 97.25, -1, 100.25, 25.75, 97.5, 51, 88, 70, 71.75, 87.5, 50, 98, 24.5)
+
+[node name="FlippableThings" type="Node2D" parent="." unique_id=1758681544]
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="FlippableThings" unique_id=1539305925]
+texture_filter = 2
+scale = Vector2(0.036, 0.036)
+sprite_frames = SubResource("SpriteFrames_pf4po")
+animation = &"idle"
+
+[node name="Attacks" type="Node2D" parent="FlippableThings" unique_id=1103694274]
+
+[node name="AttackPlayer" type="AnimationPlayer" parent="FlippableThings/Attacks" unique_id=1213846684]
+libraries/ = SubResource("AnimationLibrary_01a5w")
+
+[node name="RightAttack" type="AnimatedSprite2D" parent="FlippableThings/Attacks" unique_id=2001842480]
+texture_filter = 1
+position = Vector2(19.75, 2.3841858e-07)
+scale = Vector2(0.07599309, 0.04042553)
+sprite_frames = SubResource("SpriteFrames_01a5w")
+animation = &"fowardAttack"
+
+[node name="RightAttackArea2DD" type="Area2D" parent="FlippableThings/Attacks/RightAttack" unique_id=189283135 groups=["playerAttack"]]
+position = Vector2(8, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlippableThings/Attacks/RightAttack/RightAttackArea2DD" unique_id=1459446638]
+position = Vector2(44.270844, -24.736813)
+scale = Vector2(0.99999994, 0.9999999)
+shape = SubResource("RectangleShape2D_bnqvg")
+disabled = true
+debug_color = Color(0.9999998, 0.09094224, 0.05946485, 0.41960785)
+
+[node name="UpAttack" type="AnimatedSprite2D" parent="FlippableThings/Attacks" unique_id=550248423]
+texture_filter = 1
+position = Vector2(2.25, -25.913223)
+rotation = -1.5707964
+scale = Vector2(0.05496629, 0.046645503)
+sprite_frames = SubResource("SpriteFrames_bnqvg")
+animation = &"upAttack"
+
+[node name="UpAttackArea2D" type="Area2D" parent="FlippableThings/Attacks/UpAttack" unique_id=1435251034]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlippableThings/Attacks/UpAttack/UpAttackArea2D" unique_id=1564749678]
+position = Vector2(6.5462646, -0.42486382)
+scale = Vector2(1, 1.0000001)
+shape = SubResource("RectangleShape2D_by1r4")
+disabled = true
+debug_color = Color(1, 0.09019608, 0.05882353, 0.41960785)
+
+[node name="DownAttack" type="AnimatedSprite2D" parent="FlippableThings/Attacks" unique_id=556474311]
+texture_filter = 1
+position = Vector2(1.25, 23.75)
+rotation = -1.5707964
+scale = Vector2(0.054128744, 0.048019797)
+sprite_frames = SubResource("SpriteFrames_i70kd")
+animation = &"downAttack"
+flip_h = true
+
+[node name="DownAttackArea2D" type="Area2D" parent="FlippableThings/Attacks/DownAttack" unique_id=1390869752]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlippableThings/Attacks/DownAttack/DownAttackArea2D" unique_id=1598682038]
+position = Vector2(-14.361359, 1.5206852)
+scale = Vector2(1, 0.99999964)
+shape = SubResource("RectangleShape2D_01a5w")
+disabled = true
+debug_color = Color(1, 0.09019608, 0.05882353, 0.41960785)
+
+[node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=2130415488]
+texture_filter = 1
+position = Vector2(0, 5.25)
+shape = SubResource("CapsuleShape2D_nt74o")
+
+[node name="Area2DHurtbox" type="Area2D" parent="." unique_id=1991701562 groups=["playerHurtbox"]]
+
+[node name="Hurtbox" type="CollisionShape2D" parent="Area2DHurtbox" unique_id=2002149599]
+shape = SubResource("CapsuleShape2D_8cd61")
+debug_color = Color(0.5709599, 0.55790085, 0, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2105830748]
+position = Vector2(0, -7.8)
+
+[node name="SlowDownDark" type="ColorRect" parent="." unique_id=1517640391]
+visible = false
+z_index = 3
+offset_left = -494.0
+offset_top = -476.25
+offset_right = 521.75
+offset_bottom = 391.25
+color = Color(0, 0, 0, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1473040789]
+
+[node name="HUD" parent="CanvasLayer" unique_id=1666414889 instance=ExtResource("30_2lou5")]
+offset_right = -1920.0
+offset_bottom = -1080.0
+
+[node name="CoyoteTime" type="Timer" parent="." unique_id=458655503]
+process_callback = 0
+wait_time = 0.15
+one_shot = true
+
+[node name="InvulTimer" type="Timer" parent="." unique_id=1783495548]
+process_callback = 0
+one_shot = true
+
+[node name="MovementSM" type="Node" parent="." unique_id=58625908 node_paths=PackedStringArray("initial_state", "FMStateMachine")]
+script = ExtResource("2_52sqp")
+initial_state = NodePath("Idle")
+FMStateMachine = NodePath("../FreeMovementSM")
+
+[node name="Idle" type="Node" parent="MovementSM" unique_id=1030666336 node_paths=PackedStringArray("player", "playeranim")]
+script = ExtResource("2_g3hbc")
+player = NodePath("../..")
+playeranim = NodePath("../../FlippableThings/PlayerSprite")
+
+[node name="Walk" type="Node" parent="MovementSM" unique_id=1026054517 node_paths=PackedStringArray("coyote", "animSprite", "player")]
+script = ExtResource("5_qhx6c")
+coyote = NodePath("../../CoyoteTime")
+animSprite = NodePath("../../FlippableThings/PlayerSprite")
+player = NodePath("../..")
+
+[node name="Fall" type="Node" parent="MovementSM" unique_id=747909005 node_paths=PackedStringArray("coyote", "animSprite", "player")]
+script = ExtResource("6_plgpg")
+coyote = NodePath("../../CoyoteTime")
+animSprite = NodePath("../../FlippableThings/PlayerSprite")
+player = NodePath("../..")
+
+[node name="Jump" type="Node" parent="MovementSM" unique_id=157234009 node_paths=PackedStringArray("animSprite", "player", "coyote")]
+script = ExtResource("7_c5708")
+jump_deceleration = 3000
+jump_velocity = -1250
+animSprite = NodePath("../../FlippableThings/PlayerSprite")
+player = NodePath("../..")
+coyote = NodePath("../../CoyoteTime")
+
+[node name="DirectionalShooting" type="Node" parent="MovementSM" unique_id=559262743 node_paths=PackedStringArray("ropePreview", "rope", "hook", "hookCollision")]
+script = ExtResource("9_8cd61")
+ropePreview = NodePath("../../GrapplingHook/RopePreview")
+rope = NodePath("../../GrapplingHook/Rope")
+hook = NodePath("../../GrapplingHook/Hook")
+hookCollision = NodePath("../../GrapplingHook/Hook/Area2D/CollisionShape2D")
+
+[node name="DirectionalPulling" type="Node" parent="MovementSM" unique_id=1799565654 node_paths=PackedStringArray("rope", "hook", "hookCollision", "player")]
+script = ExtResource("10_n3785")
+rope = NodePath("../../GrapplingHook/Rope")
+hook = NodePath("../../GrapplingHook/Hook")
+hookCollision = NodePath("../../GrapplingHook/Hook/Area2D/CollisionShape2D")
+player = NodePath("../..")
+
+[node name="DirectionalGrappled" type="Node" parent="MovementSM" unique_id=65832229]
+script = ExtResource("11_yjolu")
+
+[node name="Swinging" type="Node" parent="MovementSM" unique_id=452568474 node_paths=PackedStringArray("hook", "player", "rope")]
+script = ExtResource("20_x4eo8")
+hook = NodePath("../../GrapplingHook/Hook")
+player = NodePath("../..")
+rope = NodePath("../../GrapplingHook/Rope")
+
+[node name="Knockback" type="Node" parent="MovementSM" unique_id=158319874 node_paths=PackedStringArray("player")]
+script = ExtResource("21_ladsp")
+player = NodePath("../..")
+
+[node name="BounceJump" type="Node" parent="MovementSM" unique_id=1046068712 node_paths=PackedStringArray("player")]
+script = ExtResource("22_7dakn")
+player = NodePath("../..")
+
+[node name="Death" type="Node" parent="MovementSM" unique_id=1225293680 node_paths=PackedStringArray("player", "playerHurtbox", "CL")]
+script = ExtResource("25_pt6e1")
+player = NodePath("../..")
+playerHurtbox = NodePath("../../Area2DHurtbox/Hurtbox")
+CL = NodePath("../../CanvasLayer")
+
+[node name="FreeMovementSM" type="Node" parent="." unique_id=622178399 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("8_gvcgs")
+initial_state = NodePath("Null")
+
+[node name="Null" type="Node" parent="FreeMovementSM" unique_id=1209373740 node_paths=PackedStringArray("MStateMachine", "player")]
+script = ExtResource("10_8cd61")
+MStateMachine = NodePath("../../MovementSM")
+player = NodePath("../..")
+
+[node name="DirectionalPreview" type="Node" parent="FreeMovementSM" unique_id=2041261245 node_paths=PackedStringArray("blackRect", "preview", "movementStateMachine")]
+script = ExtResource("11_n3785")
+blackRect = NodePath("../../SlowDownDark")
+preview = NodePath("../../GrapplingHook/RopePreview")
+movementStateMachine = NodePath("../../MovementSM")
+
+[node name="FowardAttack" type="Node" parent="FreeMovementSM" unique_id=1640568810 node_paths=PackedStringArray("attackAnim", "player")]
+script = ExtResource("21_kxv3h")
+attackAnim = NodePath("../../FlippableThings/Attacks/AttackPlayer")
+player = NodePath("../..")
+
+[node name="UpAttack" type="Node" parent="FreeMovementSM" unique_id=1004465401 node_paths=PackedStringArray("attackAnim", "player")]
+script = ExtResource("23_i70kd")
+attackAnim = NodePath("../../FlippableThings/Attacks/AttackPlayer")
+player = NodePath("../..")
+
+[node name="DownAttack" type="Node" parent="FreeMovementSM" unique_id=1818711406 node_paths=PackedStringArray("attackAnim", "player", "movementSM")]
+script = ExtResource("24_01a5w")
+attackAnim = NodePath("../../FlippableThings/Attacks/AttackPlayer")
+player = NodePath("../..")
+movementSM = NodePath("../../MovementSM")
+
+[node name="SwingPreview" type="Node" parent="FreeMovementSM" unique_id=703516745 node_paths=PackedStringArray("player", "previewCircle", "hook", "movementStateMachine")]
+script = ExtResource("26_by1r4")
+player = NodePath("../..")
+previewCircle = NodePath("../../GrapplingHook/SwingArea")
+hook = NodePath("../../GrapplingHook/Hook")
+movementStateMachine = NodePath("../../MovementSM")
+
+[connection signal="body_entered" from="GrapplingHook/Hook/Area2D" to="MovementSM/DirectionalShooting" method="OnBodyEntered"]
+[connection signal="area_entered" from="GrapplingHook/SwingArea" to="." method="_on_swing_area_area_entered"]
+[connection signal="area_exited" from="GrapplingHook/SwingArea" to="." method="_on_swing_area_area_exited"]
+[connection signal="animation_finished" from="FlippableThings/Attacks/AttackPlayer" to="FreeMovementSM" method="_on_attack_player_animation_finished"]
+[connection signal="area_entered" from="FlippableThings/Attacks/RightAttack/RightAttackArea2DD" to="FreeMovementSM/FowardAttack" method="_on_right_attack_area_2d_area_entered"]
+[connection signal="area_entered" from="FlippableThings/Attacks/UpAttack/UpAttackArea2D" to="FreeMovementSM/UpAttack" method="_on_up_attack_area_2d_area_entered"]
+[connection signal="area_entered" from="FlippableThings/Attacks/DownAttack/DownAttackArea2D" to="FreeMovementSM/DownAttack" method="_on_down_attack_area_2d_area_entered"]
+[connection signal="area_entered" from="Area2DHurtbox" to="." method="_on_area_2d_hurtbox_area_entered"]
+[connection signal="area_exited" from="Area2DHurtbox" to="." method="_on_area_2d_hurtbox_area_exited"]

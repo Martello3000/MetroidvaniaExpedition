@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://qjo4p83hc5i"]
+
+[ext_resource type="Texture2D" uid="uid://wllhtume84qp" path="res://sprites/enemySprites/Enemy1_Sketch1.png" id="1_d8iib"]
+[ext_resource type="Script" uid="uid://byj6gap0chx7p" path="res://scenes/enemy/enemyscripts/enemy_1.gd" id="1_trh57"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_trh57"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_d8iib")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8iib"]
+size = Vector2(41.5, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trh57"]
+size = Vector2(70, 157)
+
+[node name="Enemy1" type="CharacterBody2D" unique_id=857343695 node_paths=PackedStringArray("sprite", "groundRight", "groundLeft", "wallLeft", "wallRight")]
+collision_mask = 5
+script = ExtResource("1_trh57")
+sprite = NodePath("AnimatedSprite2D")
+groundRight = NodePath("RayCastGroundRight")
+groundLeft = NodePath("RayCastGroundLeft")
+wallLeft = NodePath("RayCastWallLeft")
+wallRight = NodePath("RayCastWallRight")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=583640256]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_trh57")
+offset = Vector2(17.38, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=609018450]
+position = Vector2(0, 44.5)
+shape = SubResource("RectangleShape2D_d8iib")
+one_way_collision = true
+
+[node name="Enemy1Hurtbox" type="Area2D" parent="." unique_id=830407853 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy1Hurtbox" unique_id=1711315389]
+position = Vector2(4, 19.5)
+shape = SubResource("RectangleShape2D_trh57")
+debug_color = Color(1, 1, 0, 0.41960785)
+
+[node name="RayCastGroundLeft" type="RayCast2D" parent="." unique_id=371407408]
+position = Vector2(-45, 45)
+target_position = Vector2(0, 60)
+collision_mask = 4
+collide_with_areas = true
+
+[node name="RayCastGroundRight" type="RayCast2D" parent="." unique_id=1828917716]
+position = Vector2(52, 45)
+target_position = Vector2(0, 60)
+collision_mask = 4
+collide_with_areas = true
+
+[node name="RayCastWallLeft" type="RayCast2D" parent="." unique_id=1084261164]
+position = Vector2(-22, 57)
+target_position = Vector2(-40, 0)
+collision_mask = 4
+
+[node name="RayCastWallRight" type="RayCast2D" parent="." unique_id=498248451]
+position = Vector2(30, 57)
+target_position = Vector2(40, 0)
+collision_mask = 4
+
+[connection signal="area_entered" from="Enemy1Hurtbox" to="." method="_on_enemy_1_hurtbox_area_entered"]
