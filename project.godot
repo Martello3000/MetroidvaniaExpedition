@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="ProjectG"
-run/main_scene="uid://b5mjyh63l0vui"
+run/main_scene="uid://dnd77i8s3k74s"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 

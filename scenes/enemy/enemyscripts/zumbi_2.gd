@@ -4,6 +4,8 @@ extends Zumbi
 
 @export var is_attacking: bool = false
 
+@export var attackHitbox: CollisionShape2D
+
 
 
 func _physics_process(delta: float) -> void:
@@ -26,3 +28,4 @@ func _on_detection_area_area_entered(area: Area2D) -> void:
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("playerHurtbox"):
 		PlayerStats.playerHealth -= 1
+		

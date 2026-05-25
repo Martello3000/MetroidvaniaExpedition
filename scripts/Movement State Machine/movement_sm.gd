@@ -1,6 +1,7 @@
 extends Node
 class_name MovementStateMachine
 
+var ATState_name: String
 var states : Dictionary = {}
 var current_state: State
 @export var initial_state : State
@@ -35,6 +36,7 @@ func change_state(source_state: State, new_state_name: String):
 	new_state.Enter()
 	
 	current_state = new_state
+	ATState_name = new_state_name
 
 func _process(delta: float) -> void:
 	if current_state:

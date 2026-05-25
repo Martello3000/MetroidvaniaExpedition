@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://87s2nvgeaj01"]
 
 [ext_resource type="Script" uid="uid://bo5omoonswqqx" path="res://scenes/enemy/enemyscripts/zumbi_2.gd" id="1_h4yt6"]
-[ext_resource type="Texture2D" uid="uid://wllhtume84qp" path="res://sprites/enemySprites/Enemy1_Sketch1.png" id="2_n7j0h"]
+[ext_resource type="Texture2D" uid="uid://skgsdu6xkrgy" path="res://sprites/enemySprites/zumbiAttack1.png" id="2_8hgp1"]
+[ext_resource type="Texture2D" uid="uid://hxbsu6ioqb30" path="res://sprites/enemySprites/zumbiIdle.png" id="2_becev"]
 [ext_resource type="Texture2D" uid="uid://2drpxkmdt5uv" path="res://sprites/CHR sprites/protag/placeholders/frame_attack0001.png" id="3_becev"]
+[ext_resource type="Texture2D" uid="uid://cemvnr14u5q4y" path="res://sprites/enemySprites/zumbiAttack2.png" id="3_oejxc"]
 [ext_resource type="Texture2D" uid="uid://bdhf15t7np0f3" path="res://sprites/CHR sprites/protag/placeholders/Attack.png" id="4_2ss61"]
 [ext_resource type="Texture2D" uid="uid://df33bn5bplqqk" path="res://sprites/CHR sprites/protag/placeholders/frame_attack0003.png" id="5_8hgp1"]
 
@@ -13,10 +15,21 @@ size = Vector2(56, 108)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_n7j0h")
+"texture": ExtResource("2_8hgp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_oejxc")
 }],
 "loop": true,
-"name": &"default",
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_becev")
+}],
+"loop": true,
+"name": &"idle",
 "speed": 5.0
 }]
 
@@ -73,10 +86,34 @@ tracks/3/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimatedSprite2D:animation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
 
 [sub_resource type="Animation" id="Animation_becev"]
 resource_name = "fowardAttack"
-length = 0.8
+length = 1.3
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -121,10 +158,34 @@ tracks/3/path = NodePath("..:is_attacking")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.8),
+"times": PackedFloat32Array(1.3),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:animation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"attack", &"idle"]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimatedSprite2D:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8hgp1"]
@@ -162,65 +223,66 @@ size = Vector2(525.1442, 686.9233)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_becev"]
 size = Vector2(181, 152)
 
-[node name="Zumbi2" type="CharacterBody2D" node_paths=PackedStringArray("AttackPlayer", "WallRC", "FloorRC", "flip")]
+[node name="Zumbi2" type="CharacterBody2D" unique_id=319373064 node_paths=PackedStringArray("AttackPlayer", "attackHitbox", "WallRC", "FloorRC", "flip")]
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_h4yt6")
 AttackPlayer = NodePath("Node2D/AttackPlayer")
+attackHitbox = NodePath("Node2D/Attack/AttackHitbox/CollisionShape2D")
 WallRC = NodePath("Node2D/RayCastWall")
 FloorRC = NodePath("Node2D/RayCastFloor")
 flip = NodePath("Node2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2128823461]
 position = Vector2(0, 44)
 shape = SubResource("RectangleShape2D_h2ue8")
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="Node2D" type="Node2D" parent="." unique_id=1509947851]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=2107547817]
 modulate = Color(18.892157, 18.892157, 18.892157, 0.9882353)
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_ru1x0")
+animation = &"idle"
+offset = Vector2(163, -230)
 flip_h = true
 
-[node name="Hitbox" type="Area2D" parent="Node2D" groups=["enemy"]]
+[node name="Hitbox" type="Area2D" parent="Node2D" unique_id=850552338 groups=["enemy"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Hitbox" unique_id=1343389160]
 position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_ytu16")
 debug_color = Color(1, 1, 0, 0.41960785)
 
-[node name="RayCastWall" type="RayCast2D" parent="Node2D"]
-position = Vector2(13, 0)
+[node name="RayCastWall" type="RayCast2D" parent="Node2D" unique_id=959490031]
+position = Vector2(13, 73)
 target_position = Vector2(38, 0)
 collision_mask = 4
 
-[node name="RayCastFloor" type="RayCast2D" parent="Node2D"]
+[node name="RayCastFloor" type="RayCast2D" parent="Node2D" unique_id=1646789685]
 position = Vector2(35, 59)
 collision_mask = 4
 
-[node name="AttackPlayer" type="AnimationPlayer" parent="Node2D"]
-libraries = {
-&"": SubResource("AnimationLibrary_8hgp1")
-}
+[node name="AttackPlayer" type="AnimationPlayer" parent="Node2D" unique_id=2084948815]
+libraries/ = SubResource("AnimationLibrary_8hgp1")
 
-[node name="Attack" type="AnimatedSprite2D" parent="Node2D"]
+[node name="Attack" type="AnimatedSprite2D" parent="Node2D" unique_id=1854777399]
 modulate = Color(0.42108032, 0, 0.13513282, 1)
 position = Vector2(157.05, 15.000008)
 scale = Vector2(0.4177893, 0.22127658)
 sprite_frames = SubResource("SpriteFrames_oejxc")
 
-[node name="AttackHitbox" type="Area2D" parent="Node2D/Attack" groups=["enemy"]]
+[node name="AttackHitbox" type="Area2D" parent="Node2D/Attack" unique_id=233669469 groups=["enemy"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Attack/AttackHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Attack/AttackHitbox" unique_id=174734686]
 position = Vector2(-6.581787, 18.076859)
 scale = Vector2(0.9999999, 0.99999976)
 shape = SubResource("RectangleShape2D_uhbn2")
 disabled = true
 
-[node name="DetectionArea" type="Area2D" parent="Node2D"]
+[node name="DetectionArea" type="Area2D" parent="Node2D" unique_id=1345269082]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/DetectionArea" unique_id=1299656850]
 position = Vector2(132.5, 19)
 shape = SubResource("RectangleShape2D_becev")
 debug_color = Color(2.0214916e-06, 0.6414645, 0.33885235, 0.41960785)

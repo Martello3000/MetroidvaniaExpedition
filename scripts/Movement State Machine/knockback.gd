@@ -1,6 +1,7 @@
 extends State
 
 @export var player: CharacterBody2D
+@export var HurtboxCollision: CollisionShape2D
 
 var knockbackForce := 1500
 var knockbackVertical := -900

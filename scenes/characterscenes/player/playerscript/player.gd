@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var hook: Sprite2D
 var targets: Array = []
 var currentcheckpoint
+var reset_position
 
 var KBdirection: Vector2
 
@@ -51,6 +52,7 @@ func _on_area_2d_hurtbox_area_entered(area: Area2D) -> void:
 			PlayerStats.playerHealth -= area.owner.damage
 			KBdirection = sign(global_position - area.owner.global_position)
 		MovementSM.force_change_state("Knockback")
+		
 		call_deferred("invul_frames")
 		
 	if area.is_in_group("checkpoint"):
@@ -64,11 +66,11 @@ func _on_area_2d_hurtbox_area_entered(area: Area2D) -> void:
 func _on_area_2d_hurtbox_area_exited(_area: Area2D) -> void:
 	pass
 
-func set_camera_limits(topRight: Vector2,bottomLeft: Vector2):
-	camera.limit_right = int(topRight.x)
-	camera.limit_top = int(topRight.y)
-	camera.limit_left = int(bottomLeft.x)
-	camera.limit_bottom = int(bottomLeft.y)
+func set_camera_limits(topLeft: Vector2,bottomRight: Vector2):
+	camera.limit_right = int(bottomRight.x)
+	camera.limit_top = int(topLeft.y)
+	camera.limit_left = int(topLeft.x)
+	camera.limit_bottom = int(bottomRight.y)
 
 
 
@@ -129,3 +131,6 @@ func invul_frames():
 	print("colisao desabilitada")
 	await get_tree().create_timer(1).timeout
 	HurtboxCollision.disabled = false
+
+func on_enter():
+	reset_position = position
